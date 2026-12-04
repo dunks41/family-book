@@ -35,14 +35,17 @@
             // Redirects to self-hosted LinkLock page
             window.location.href = secureUrl;
           } else {
-            document.getElementById('status').innerText = "Error: Video ID no found.";
+            // Displays an error message Video ID not found
+            document.getElementById('status').innerText = "Error: Video ID not found.";
           }
         })
         .catch(error => {
+          // Any unkown error results in Error loading database message
           document.getElementById('status').innerText = "Error loading database.";
           console.error(error);
         });
       } else {
+        // when this page is hit and the query param `id` is missing
         document.getElementById('status').innerText = "Error: No video ID provided.";
       }
     </script>
